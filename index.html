@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Golden Age Technology - Member Portal</title>
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <style>
+    /* ===== CSS RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #b8862e;
+      --gold-light: #d4a84e;
+      --gold-dark: #96700f;
+      --accent-rgb: 184,134,46;
+      --bg-dark: #faf6f0;
+      --bg-card: #ffffff;
+      --bg-surface: #f0ebe3;
+      --text-primary: #2c2416;
+      --text-secondary: #5c5040;
+      --text-muted: #8c8070;
+      --border-subtle: rgba(var(--accent-rgb),0.08);
+      --border-light: rgba(var(--accent-rgb),0.1);
+      --border-medium: rgba(var(--accent-rgb),0.15);
+      --border-hover: rgba(var(--accent-rgb),0.3);
+      --accent-bg: rgba(var(--accent-rgb),0.15);
+      --accent-bg-light: rgba(var(--accent-rgb),0.12);
+      --accent-glow: rgba(var(--accent-rgb),0.1);
+      --success: #4ade80;
+      --info: #60a5fa;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --nav-height: 72px;
+      --header-height: 64px;
+      --welcome-text: #ffffff;
+    }
+
+    html {
+      font-size: 18px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding-bottom: var(--nav-height);
+    }
+
+    /* ===== HEADER ===== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-dark);
+      border-bottom: 1px solid rgba(var(--accent-rgb),0.2);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: var(--header-height);
+    }
+    .app-header img {
+      width: 40px;
+      height: 40px;
+    }
+    .app-header .header-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .app-header .header-subtitle {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: -2px;
+    }
+    .header-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--bg-dark);
+    }
+
+    /* ===== PAGE CONTAINER ===== */
+    .page {
+      display: none;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== SECTION TITLES ===== */
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-light);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:active {
+      transform: scale(0.98);
+    }
+    .card-clickable { cursor: pointer; }
+    .card-clickable:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+
+    /* ===== PHOTO PLACEHOLDERS ===== */
+    .photo-placeholder {
+      width: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+    .photo-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-round {
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    /* ===== HOME PAGE ===== */
+    .welcome-banner {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      color: var(--welcome-text);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .welcome-banner-text { flex: 1; }
+    .welcome-banner h2 {
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+    .welcome-banner p {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+    .welcome-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.4);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .welcome-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ===== ANNOUNCEMENTS ===== */
+    .announcements-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 8px;
+      margin-bottom: 24px;
+    }
+    .announcements-scroll::-webkit-scrollbar { display: none; }
+    .announcement-card {
+      min-width: 280px;
+      max-width: 300px;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      scroll-snap-align: start;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .announcement-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+    .announcement-card:active { transform: scale(0.98); }
+    .announcement-img {
+      width: 100%;
+      height: 140px;
+      overflow: hidden;
+    }
+    .announcement-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .announcement-body {
+      padding: 14px 16px;
+    }
+    .announcement-date {
+      font-size: 0.65rem;
+      color: var(--gold);
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .announcement-body h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .announcement-body p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ===== PROMO CARDS ===== */
+    .promo-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .promo-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+    .promo-card:active { transform: scale(0.98); }
+    .promo-img {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      position: relative;
+    }
+    .promo-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .promo-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--gold);
+      color: var(--bg-dark);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .promo-body {
+      padding: 18px 16px;
+    }
+    .promo-body h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+    .promo-body p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .promo-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      border: none;
+      border-radius: var(--radius-sm);
+      color: var(--welcome-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .promo-cta:hover { box-shadow: 0 4px 16px var(--border-hover); }
+    .promo-cta:active { transform: scale(0.97); }
+
+    /* ===== PEOPLE BANNER ===== */
+    .people-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      border: 1px solid var(--border-light);
+    }
+    .people-banner-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .people-banner-img img { width: 100%; height: 100%; object-fit: cover; }
+    .people-banner-text h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .people-banner-text p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .service-tile {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid var(--border-light);
+      transition: all 0.2s;
+    }
+    .service-tile:hover {
+      border-color: var(--gold);
+      box-shadow: 0 4px 20px var(--accent-bg);
+    }
+    .service-tile:active { transform: scale(0.97); }
+    .service-tile img {
+      width: 52px;
+      height: 52px;
+      margin-bottom: 10px;
+    }
+    .service-tile .tile-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .service-tile .tile-desc {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ===== QUICK ACTIONS ===== */
+    .quick-action {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.15s;
+    }
+    .quick-action:hover { border-color: var(--border-hover); }
+    .quick-action:active { transform: scale(0.98); }
+    .quick-action-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .quick-action-text h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .quick-action-text p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .quick-action .arrow {
+      margin-left: auto;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+    }
+
+    /* ===== IT SUPPORT PAGE ===== */
+    .tab-bar {
+      display: flex;
+      background: var(--bg-surface);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Ticket Form */
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--bg-surface);
+      border: 1px solid rgba(var(--accent-rgb),0.2);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .form-textarea { min-height: 120px; resize: vertical; }
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23c0c0d0' viewBox='0 0 16 16'%3E%3Cpath d='M8 12L2 6h12z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+    }
+    .form-select option { background: var(--bg-card); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+      width: 100%;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: var(--bg-dark);
+    }
+    .btn-gold:hover { box-shadow: 0 4px 16px var(--border-hover); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+    }
+    .btn-outline:hover { background: var(--accent-glow); }
+
+    /* Service Menu */
+    .service-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.15s;
+    }
+    .service-menu-item:hover { border-color: var(--border-hover); }
+    .service-menu-item:active { transform: scale(0.98); }
+    .smi-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .smi-info h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .smi-info p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .smi-time {
+      margin-left: auto;
+      font-size: 0.7rem;
+      color: var(--gold);
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .smi-schedule-btn {
+      margin-left: auto;
+      padding: 8px 14px;
+      background: var(--accent-bg);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .smi-schedule-btn:hover { background: rgba(var(--accent-rgb),0.25); }
+
+    /* ===== DIGITAL CONFIDENCE (LMS) ===== */
+    .course-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.15s;
+    }
+    .course-card:hover { border-color: var(--border-hover); }
+    .course-card:active { transform: scale(0.98); }
+    .course-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .course-info { flex: 1; }
+    .course-info h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .course-info p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .course-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .course-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .badge-beginner { background: rgba(74,222,128,0.15); color: var(--success); }
+    .badge-intermediate { background: rgba(251,191,36,0.15); color: var(--warning); }
+    .course-lessons {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .course-arrow {
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .course-progress {
+      width: 100%;
+      height: 4px;
+      background: var(--bg-surface);
+      border-radius: 2px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .course-progress-bar {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: width 0.3s;
+    }
+
+    /* ===== PROTECTION PAGE ===== */
+    .protection-status {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      border: 1px solid rgba(74,222,128,0.15);
+    }
+    .protection-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .protection-info { flex: 1; }
+    .protection-info h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .protection-info p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .status-badge {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-active {
+      background: rgba(74,222,128,0.15);
+      color: var(--success);
+    }
+
+    .action-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-light);
+      text-align: center;
+    }
+    .action-card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+    .action-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--gold);
+    }
+    .action-card p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* ===== SCHEDULE PAGE ===== */
+    .schedule-slot {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+    .slot-date {
+      text-align: center;
+      min-width: 50px;
+    }
+    .slot-date .day {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .slot-date .month {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .slot-info { flex: 1; }
+    .slot-info h4 { font-size: 0.85rem; font-weight: 600; }
+    .slot-info p { font-size: 0.75rem; color: var(--text-muted); }
+    .slot-time {
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ===== HELP PAGE ===== */
+    .help-option {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.15s;
+    }
+    .help-option:hover { border-color: var(--border-hover); }
+    .help-option:active { transform: scale(0.98); }
+    .help-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .help-text h4 { font-size: 0.9rem; font-weight: 600; }
+    .help-text p { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ===== BOTTOM NAVIGATION ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: var(--bg-dark);
+      border-top: 1px solid var(--border-medium);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 8px;
+      padding-bottom: env(safe-area-inset-bottom, 0);
+      z-index: 200;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 8px 12px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      font-size: 0.6rem;
+      font-weight: 600;
+      transition: color 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-item.active {
+      color: var(--gold);
+    }
+    .nav-item svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    /* ===== MODAL / OVERLAYS ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 300;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-overlay.show {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+    .modal-sheet {
+      background: var(--bg-card);
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 24px 20px;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom, 0));
+      width: 100%;
+      max-width: 500px;
+      max-height: 80dvh;
+      overflow-y: auto;
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--text-muted);
+      border-radius: 2px;
+      margin: 0 auto 20px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ===== SUCCESS / TOAST ===== */
+    .toast {
+      display: none;
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--success);
+      color: var(--bg-dark);
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.85rem;
+      z-index: 400;
+      animation: fadeIn 0.3s ease;
+    }
+    .toast.show { display: block; }
+
+    /* ===== MORE MENU ===== */
+    .more-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(var(--accent-rgb),0.08);
+      cursor: pointer;
+    }
+    .more-menu-item:last-child { border-bottom: none; }
+    .more-menu-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-bg-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+    .more-menu-item span {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* ===== COURSE DETAIL VIEW ===== */
+    .course-detail { display: none; }
+    .course-detail.active { display: block; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 8px 0;
+      margin-bottom: 16px;
+    }
+    .lesson-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+    .lesson-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .lesson-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .lesson-duration {
+      margin-left: auto;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .empty-state-icon { font-size: 3rem; margin-bottom: 12px; }
+    .empty-state h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .empty-state p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== THEME PICKER ===== */
+    .theme-section {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border-light);
+    }
+    .theme-section-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+    .theme-swatches {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .theme-swatch {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .theme-swatch:hover { transform: scale(1.1); }
+    .theme-swatch.active {
+      border-color: var(--text-primary);
+      box-shadow: 0 0 0 2px var(--bg-dark), 0 0 12px rgba(var(--accent-rgb),0.4);
+    }
+    .theme-swatch.active::after {
+      content: '✓';
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+    .swatch-label {
+      font-size: 0.65rem;
+      text-align: center;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .swatch-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Dark/Light Toggle */
+    .mode-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+    .mode-toggle-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .toggle-switch {
+      position: relative;
+      width: 56px;
+      height: 30px;
+      cursor: pointer;
+    }
+    .toggle-switch input { display: none; }
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-surface);
+      border-radius: 30px;
+      transition: background 0.3s;
+      border: 1px solid rgba(var(--accent-rgb),0.2);
+    }
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gold);
+      top: 2px;
+      left: 3px;
+      transition: transform 0.3s;
+    }
+    .toggle-switch input:checked + .toggle-slider {
+      background: var(--gold);
+    }
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(25px);
+      background: var(--bg-dark);
+    }
+    .mode-icons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mode-icon {
+      font-size: 1.1rem;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+    .mode-icon.active { opacity: 1; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (min-width: 600px) {
+      body { max-width: 500px; margin: 0 auto; box-shadow: 0 0 40px rgba(0,0,0,0.3); }
+      .bottom-nav { max-width: 500px; left: 50%; transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="app-header">
+    <img src="assets/icons/favicon.png" alt="GAT Logo">
+    <div>
+      <div class="header-title">Golden Age Technology</div>
+      <div class="header-subtitle">Member Portal</div>
+    </div>
+    <div class="header-right">
+      <div class="header-avatar">JD</div>
+    </div>
+  </header>
+
+  <!-- ===== TOAST ===== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ============================================ -->
+  <!-- HOME PAGE -->
+  <!-- ============================================ -->
+  <div class="page active" id="page-home">
+    <!-- Welcome Banner with Avatar -->
+    <div class="welcome-banner">
+      <div class="welcome-banner-text">
+        <h2>Welcome back, John!</h2>
+        <p>Your membership is active. All protections are running.</p>
+      </div>
+      <div class="welcome-avatar">
+        <img src="assets/photos/welcome.jpg" alt="Welcome">
+      </div>
+    </div>
+
+    <!-- Quick Access Grid -->
+    <div class="section-title">Quick Access</div>
+    <div class="service-grid">
+      <div class="service-tile" onclick="navigateTo('services', 0)">
+        <img src="assets/icons/it-support.svg" alt="IT Support">
+        <div class="tile-label">IT Support</div>
+        <div class="tile-desc">Get help anytime</div>
+      </div>
+      <div class="service-tile" onclick="navigateTo('services', 1)">
+        <img src="assets/icons/education.svg" alt="Digital Confidence">
+        <div class="tile-label">Digital Confidence</div>
+        <div class="tile-desc">Learn at your pace</div>
+      </div>
+      <div class="service-tile" onclick="navigateTo('services', 2)">
+        <img src="assets/icons/protection.svg" alt="Protection">
+        <div class="tile-label">Protection</div>
+        <div class="tile-desc">Always active</div>
+      </div>
+      <div class="service-tile" onclick="navigateTo('schedule')">
+        <svg width="52" height="52" fill="none" viewBox="0 0 24 24"><path fill="currentColor" style="color:var(--gold)" d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+        <div class="tile-label">Schedule</div>
+        <div class="tile-desc">Book a service</div>
+      </div>
+    </div>
+
+    <!-- Announcements / News -->
+    <div class="section-title">News &amp; Announcements</div>
+    <div class="announcements-scroll">
+      <div class="announcement-card" onclick="showToast('Opening announcement...')">
+        <div class="announcement-img">
+          <img src="assets/photos/announce1.jpg" alt="Workshop">
+        </div>
+        <div class="announcement-body">
+          <div class="announcement-date">Feb 28, 2026</div>
+          <h4>Free Workshop: Staying Safe Online</h4>
+          <p>Join us next Tuesday for a hands-on session about protecting yourself from scams.</p>
+        </div>
+      </div>
+      <div class="announcement-card" onclick="showToast('Opening announcement...')">
+        <div class="announcement-img">
+          <img src="assets/photos/announce2.jpg" alt="New Feature">
+        </div>
+        <div class="announcement-body">
+          <div class="announcement-date">Feb 24, 2026</div>
+          <h4>New: Schedule Services Online</h4>
+          <p>You can now book IT support sessions directly from this app. Try it today!</p>
+        </div>
+      </div>
+      <div class="announcement-card" onclick="showToast('Opening announcement...')">
+        <div class="announcement-img">
+          <img src="assets/photos/announce3.jpg" alt="Community">
+        </div>
+        <div class="announcement-body">
+          <div class="announcement-date">Feb 18, 2026</div>
+          <h4>Member Spotlight: The Johnson Family</h4>
+          <p>See how the Johnsons use their GAT membership to stay connected and safe.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service Promotions -->
+    <div class="section-title">Explore Your Benefits</div>
+
+    <div class="promo-card" onclick="navigateTo('services', 0)">
+      <div class="promo-img">
+        <img src="assets/photos/support-hero.jpg" alt="IT Support Team">
+        <div class="promo-badge">Included</div>
+      </div>
+      <div class="promo-body">
+        <h3>Personal IT Support, Anytime</h3>
+        <p>Our friendly advisors are ready to help you with any technology challenge — from email troubles to slow computers. Just submit a ticket or browse our services.</p>
+        <button class="promo-cta" onclick="event.stopPropagation(); navigateTo('services', 0);">Get Help Now →</button>
+      </div>
+    </div>
+
+    <div class="promo-card" onclick="navigateTo('services', 1)">
+      <div class="promo-img">
+        <img src="assets/photos/senior-tablet.jpg" alt="Learning on tablet">
+        <div class="promo-badge">10 Courses</div>
+      </div>
+      <div class="promo-body">
+        <h3>Build Your Digital Confidence</h3>
+        <p>Learn about passwords, phishing, QR codes, and more with easy-to-follow courses designed just for you. Go at your own pace — no pressure.</p>
+        <button class="promo-cta" onclick="event.stopPropagation(); navigateTo('services', 1);">Start Learning →</button>
+      </div>
+    </div>
+
+    <div class="promo-card" onclick="navigateTo('services', 2)">
+      <div class="promo-img">
+        <img src="assets/photos/protection.jpg" alt="Device protection">
+        <div class="promo-badge">Always On</div>
+      </div>
+      <div class="promo-body">
+        <h3>Your Devices Are Protected</h3>
+        <p>Security, backups, monitoring, and smart permissions — all working quietly in the background to keep your technology safe and running smoothly.</p>
+        <button class="promo-cta" onclick="event.stopPropagation(); navigateTo('services', 2);">View Protection →</button>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="section-title">Quick Actions</div>
+    <div class="quick-action" onclick="navigateTo('services', 0); setTimeout(() => switchTab('tab-ticket'), 100);">
+      <div class="quick-action-icon" style="background:rgba(96,165,250,0.15);">📝</div>
+      <div class="quick-action-text">
+        <h4>Submit a Support Ticket</h4>
+        <p>Describe your issue and we'll help</p>
+      </div>
+      <span class="arrow">›</span>
+    </div>
+    <div class="quick-action" onclick="navigateTo('services', 2)">
+      <div class="quick-action-icon" style="background:rgba(74,222,128,0.15);">🛡️</div>
+      <div class="quick-action-text">
+        <h4>View Protection Status</h4>
+        <p>All 4 protections are active</p>
+      </div>
+      <span class="arrow">›</span>
+    </div>
+    <div class="quick-action" onclick="navigateTo('services', 1)">
+      <div class="quick-action-icon" style="background:var(--accent-bg);">📚</div>
+      <div class="quick-action-text">
+        <h4>Continue Learning</h4>
+        <p>Pick up where you left off</p>
+      </div>
+      <span class="arrow">›</span>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- HELP PAGE -->
+  <!-- ============================================ -->
+  <div class="page" id="page-help">
+    <div class="section-title">How Can We Help?</div>
+
+    <div class="people-banner">
+      <div class="people-banner-img">
+        <img src="assets/photos/help-team.jpg" alt="Our support team">
+      </div>
+      <div class="people-banner-text">
+        <h4>Our team is here for you</h4>
+        <p>Real people who care about making technology simple and safe for you.</p>
+      </div>
+    </div>
+
+    <div class="help-option" onclick="navigateTo('services', 0); setTimeout(() => switchTab('tab-ticket'), 100);">
+      <div class="help-icon" style="background:rgba(96,165,250,0.15);">📝</div>
+      <div class="help-text">
+        <h4>Submit a Ticket</h4>
+        <p>Describe your issue and our team will assist you</p>
+      </div>
+    </div>
+    <div class="help-option" onclick="showToast('📞 Call us at (555) 123-4567')">
+      <div class="help-icon" style="background:rgba(74,222,128,0.15);">📞</div>
+      <div class="help-text">
+        <h4>Call Us</h4>
+        <p>(555) 123-4567 — Available Mon–Fri, 9am–5pm</p>
+      </div>
+    </div>
+    <div class="help-option" onclick="showToast('📧 Email sent to support@goldenagetech.com')">
+      <div class="help-icon" style="background:var(--accent-bg);">📧</div>
+      <div class="help-text">
+        <h4>Email Support</h4>
+        <p>support@goldenagetech.com</p>
+      </div>
+    </div>
+    <div class="help-option" onclick="navigateTo('services', 1)">
+      <div class="help-icon" style="background:rgba(251,191,36,0.15);">📚</div>
+      <div class="help-text">
+        <h4>Browse Learning Center</h4>
+        <p>Find answers through our self-paced courses</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SERVICES PAGE (IT Support / Digital Confidence / Protection) -->
+  <!-- ============================================ -->
+  <div class="page" id="page-services">
+    <!-- Services Sub-tabs -->
+    <div class="tab-bar" id="services-tabs">
+      <button class="tab-btn active" onclick="switchServiceTab(0)">IT Support</button>
+      <button class="tab-btn" onclick="switchServiceTab(1)">Learning</button>
+      <button class="tab-btn" onclick="switchServiceTab(2)">Protection</button>
+    </div>
+
+    <!-- ====== IT SUPPORT TAB ====== -->
+    <div class="tab-content active" id="service-tab-0">
+      <div class="tab-bar" style="margin-bottom:16px;">
+        <button class="tab-btn active" id="tab-advisor-btn" onclick="switchTab('tab-advisor')">Service Advisor</button>
+        <button class="tab-btn" id="tab-ticket-btn" onclick="switchTab('tab-ticket')">Submit Ticket</button>
+      </div>
+
+      <!-- Service Advisor -->
+      <div class="tab-content active" id="tab-advisor">
+        <div class="people-banner">
+          <div class="people-banner-img">
+            <img src="assets/photos/advisor.jpg" alt="Your advisor">
+          </div>
+          <div class="people-banner-text">
+            <h4>Your Service Advisor</h4>
+            <p>Browse available services below and schedule what you need. We'll handle the rest.</p>
+          </div>
+        </div>
+
+        <div class="service-menu-item" onclick="showScheduleModal('Inbox Cleanup', '45 min')">
+          <div class="smi-icon">📧</div>
+          <div class="smi-info">
+            <h4>Inbox Cleanup</h4>
+            <p>Organize and declutter your email inbox</p>
+          </div>
+          <button class="smi-schedule-btn">Schedule</button>
+        </div>
+
+        <div class="service-menu-item" onclick="showScheduleModal('Computer Performance Cleanup', '60 min')">
+          <div class="smi-icon">💻</div>
+          <div class="smi-info">
+            <h4>Computer Performance Cleanup</h4>
+            <p>Speed up your computer by removing junk files</p>
+          </div>
+          <button class="smi-schedule-btn">Schedule</button>
+        </div>
+
+        <div class="service-menu-item" onclick="showScheduleModal('Printer Setup', '30 min')">
+          <div class="smi-icon">🖨️</div>
+          <div class="smi-info">
+            <h4>Printer Setup</h4>
+            <p>Connect and configure your printer</p>
+          </div>
+          <button class="smi-schedule-btn">Schedule</button>
+        </div>
+
+        <div class="service-menu-item" onclick="showScheduleModal('Software Installation', '30 min')">
+          <div class="smi-icon">📦</div>
+          <div class="smi-info">
+            <h4>Software Installation</h4>
+            <p>Install or update programs on your device</p>
+          </div>
+          <button class="smi-schedule-btn">Schedule</button>
+        </div>
+
+        <div class="service-menu-item" onclick="showScheduleModal('WiFi Troubleshooting', '30 min')">
+          <div class="smi-icon">📶</div>
+          <div class="smi-info">
+            <h4>WiFi Troubleshooting</h4>
+            <p>Fix internet connection issues at home</p>
+          </div>
+          <button class="smi-schedule-btn">Schedule</button>
+        </div>
+
+        <div class="service-menu-item" onclick="showScheduleModal('Data Transfer & Migration', '60 min')">
+          <div class="smi-icon">🔄</div>
+          <div class="smi-info">
+            <h4>Data Transfer &amp; Migration</h4>
+            <p>Move your files, photos, and settings to a new device</p>
+          </div>
+          <button class="smi-schedule-btn">Schedule</button>
+        </div>
+
+        <div class="service-menu-item" onclick="showScheduleModal('General IT Consultation', '30 min')">
+          <div class="smi-icon">🗨️</div>
+          <div class="smi-info">
+            <h4>General IT Consultation</h4>
+            <p>Ask us anything about your technology</p>
+          </div>
+          <button class="smi-schedule-btn">Schedule</button>
+        </div>
+      </div>
+
+      <!-- Submit Ticket -->
+      <div class="tab-content" id="tab-ticket">
+        <div class="section-subtitle">Tell us about your issue and we'll get back to you promptly.</div>
+        <form id="ticket-form" onsubmit="submitTicket(event)">
+          <div class="form-group">
+            <label class="form-label">What do you need help with?</label>
+            <select class="form-select" required>
+              <option value="">Select a category...</option>
+              <option>Computer is slow or freezing</option>
+              <option>Email problems</option>
+              <option>Printer not working</option>
+              <option>Internet / WiFi issues</option>
+              <option>Software not working</option>
+              <option>I got a suspicious message</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">How urgent is this?</label>
+            <select class="form-select" required>
+              <option value="">Select urgency...</option>
+              <option>Not urgent — whenever you can</option>
+              <option>Somewhat urgent — within a day or two</option>
+              <option>Very urgent — I need help now</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Describe your issue</label>
+            <textarea class="form-textarea" placeholder="Please tell us what's happening. Include any error messages you see..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Best phone number to reach you</label>
+            <input type="tel" class="form-input" placeholder="(555) 000-0000">
+          </div>
+          <button type="submit" class="btn btn-gold">Submit Ticket</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ====== DIGITAL CONFIDENCE TAB ====== -->
+    <div class="tab-content" id="service-tab-1">
+      <div id="course-list">
+        <div class="people-banner">
+          <div class="people-banner-img">
+            <img src="assets/photos/senior-laptop.jpg" alt="Learning together">
+          </div>
+          <div class="people-banner-text">
+            <h4>Learn at your own pace</h4>
+            <p>Tap any course below to explore its lessons. No tests, no pressure — just learning.</p>
+          </div>
+        </div>
+
+        <div class="course-card" onclick="showCourseDetail('mfa')">
+          <div class="course-icon" style="background:rgba(96,165,250,0.15);">🔐</div>
+          <div class="course-info">
+            <h4>Multi-Factor Authentication (MFA)</h4>
+            <p>Learn how to add an extra layer of security to your accounts</p>
+            <div class="course-meta">
+              <span class="course-badge badge-beginner">Beginner</span>
+              <span class="course-lessons">4 lessons</span>
+            </div>
+            <div class="course-progress"><div class="course-progress-bar" style="width:50%"></div></div>
+          </div>
+          <span class="course-arrow">›</span>
+        </div>
+
+        <div class="course-card" onclick="showCourseDetail('passwords')">
+          <div class="course-icon" style="background:rgba(74,222,128,0.15);">🔑</div>
+          <div class="course-info">
+            <h4>Password Managers</h4>
+            <p>Safely store and manage all your passwords in one place</p>
+            <div class="course-meta">
+              <span class="course-badge badge-beginner">Beginner</span>
+              <span class="course-lessons">5 lessons</span>
+            </div>
+            <div class="course-progress"><div class="course-progress-bar" style="width:20%"></div></div>
+          </div>
+          <span class="course-arrow">›</span>
+        </div>
+
+        <div class="course-card" onclick="showCourseDetail('qr')">
+          <div class="course-icon" style="background:rgba(251,191,36,0.15);">📱</div>
+          <div class="course-info">
+            <h4>QR Code Safety</h4>
+            <p>Understand QR codes and how to use them safely</p>
+            <div class="course-meta">
+              <span class="course-badge badge-beginner">Beginner</span>
+              <span class="course-lessons">3 lessons</span>
+            </div>
+            <div class="course-progress"><div class="course-progress-bar" style="width:0%"></div></div>
+          </div>
+          <span class="course-arrow">›</span>
+        </div>
+
+        <div class="course-card" onclick="showCourseDetail('phishing')">
+          <div class="course-icon" style="background:rgba(248,113,113,0.15);">🎣</div>
+          <div class="course-info">
+            <h4>Spotting Phishing Scams</h4>
+            <p>Recognize and avoid deceptive emails, texts, and calls</p>
+            <div class="course-meta">
+              <span class="course-badge badge-beginner">Beginner</span>
+              <span class="course-lessons">5 lessons</span>
+            </div>
+            <div class="course-progress"><div class="course-progress-bar" style="width:0%"></div></div>
+          </div>
+          <span class="course-arrow">›</span>
+        </div>
+
+        <div class="course-card" onclick="showCourseDetail('wifi')">
+          <div class="course-icon" style="background:rgba(96,165,250,0.15);">📶</div>
+          <div class="course-info">
+            <h4>Safe WiFi Practices</h4>
+            <p>Stay secure on public and home wireless networks</p>
+            <div class="course-meta">
+              <span class="course-badge badge-beginner">Beginner</span>
+              <span class="course-lessons">4 lessons</span>
+            </div>
+            <div class="course-progress"><div class="course-progress-bar" style="width:0%"></div></div>
+          </div>
+          <span class="course-arrow">›</span>
+        </div>
+
+        <div class="course-card" onclick="showCourseDetail('updates')">
+          <div class="course-icon" style="background:rgba(74,222,128,0.15);">🔄</div>
+          <div class="course-info">
+            <h4>Software Updates &amp; Why They Matter</h4>
+            <p>Keep your devices safe by staying up to date</p>
+            <div class="course-meta">
+              <span class="course-badge badge-beginner">Beginner</span>
+              <span class="course-lessons">3 lessons</span>
+            </div>
+            <div class="course-progress"><div class="course-progress-bar" style="width:0%"></div></div>
+          </div>
+          <span class="course-arrow">›</span>
+        </div>
+
+        <div class="course-card" onclick="showCourseDetail('browsing')">
+          <div class="course-icon" style="background:var(--accent-bg);">🌐</div>
+          <div class="course-info">
+            <h4>Safe Web Browsing</h4>
+            <p>Navigate the internet safely and spot risky websites</p>
+            <div class="course-meta">
+              <span class="course-badge badge-beginner">Beginner</span>
+              <span class="course-lessons">4 lessons</span>
+            </div>
+            <div class="course-progress"><div class="course-progress-bar" style="width:0%"></div></div>
+          </div>
+          <span class="course-arrow">›</span>
+        </div>
+
+        <div class="course-card" onclick="showCourseDetail('social')">
+          <div class="course-icon" style="background:rgba(248,113,113,0.15);">👥</div>
+          <div class="course-info">
+            <h4>Social Media Privacy</h4>
+            <p>Control what you share and who can see it</p>
+            <div class="course-meta">
+              <span class="course-badge badge-intermediate">Intermediate</span>
+              <span class="course-lessons">5 lessons</span>
+            </div>
+            <div class="course-progress"><div class="course-progress-bar" style="width:0%"></div></div>
+          </div>
+          <span class="course-arrow">›</span>
+        </div>
+
+        <div class="course-card" onclick="showCourseDetail('backups')">
+          <div class="course-icon" style="background:rgba(96,165,250,0.15);">💾</div>
+          <div class="course-info">
+            <h4>Understanding Backups</h4>
+            <p>Learn why backups matter and how yours are protected</p>
+            <div class="course-meta">
+              <span class="course-badge badge-beginner">Beginner</span>
+              <span class="course-lessons">3 lessons</span>
+            </div>
+            <div class="course-progress"><div class="course-progress-bar" style="width:0%"></div></div>
+          </div>
+          <span class="course-arrow">›</span>
+        </div>
+
+        <div class="course-card" onclick="showCourseDetail('identity')">
+          <div class="course-icon" style="background:rgba(251,191,36,0.15);">🪪</div>
+          <div class="course-info">
+            <h4>Protecting Your Identity Online</h4>
+            <p>Keep your personal information safe from theft</p>
+            <div class="course-meta">
+              <span class="course-badge badge-intermediate">Intermediate</span>
+              <span class="course-lessons">4 lessons</span>
+            </div>
+            <div class="course-progress"><div class="course-progress-bar" style="width:0%"></div></div>
+          </div>
+          <span class="course-arrow">›</span>
+        </div>
+      </div>
+
+      <!-- Course Detail View -->
+      <div class="course-detail" id="course-detail">
+        <button class="back-btn" onclick="hideCourseDetail()">‹ Back to Courses</button>
+        <div id="course-detail-content"></div>
+      </div>
+    </div>
+
+    <!-- ====== PROTECTION TAB ====== -->
+    <div class="tab-content" id="service-tab-2">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+        <img src="assets/icons/protection.svg" alt="" style="width:40px;height:40px;">
+        <div>
+          <div class="section-title" style="margin-bottom:0;">Your Protections</div>
+          <div style="font-size:0.8rem;color:var(--success);font-weight:600;">All systems active</div>
+        </div>
+      </div>
+
+      <div class="protection-status">
+        <div class="protection-icon" style="background:rgba(74,222,128,0.15);">🛡️</div>
+        <div class="protection-info">
+          <h4>Security</h4>
+          <p>Antivirus and threat protection running</p>
+        </div>
+        <div class="status-badge status-active">Active</div>
+      </div>
+
+      <div class="protection-status">
+        <div class="protection-icon" style="background:rgba(96,165,250,0.15);">💾</div>
+        <div class="protection-info">
+          <h4>Backups</h4>
+          <p>Last backup: Today at 2:00 AM</p>
+        </div>
+        <div class="status-badge status-active">Active</div>
+      </div>
+
+      <div class="protection-status">
+        <div class="protection-icon" style="background:rgba(251,191,36,0.15);">👁️</div>
+        <div class="protection-info">
+          <h4>Monitoring</h4>
+          <p>24/7 device health monitoring enabled</p>
+        </div>
+        <div class="status-badge status-active">Active</div>
+      </div>
+
+      <div class="protection-status">
+        <div class="protection-icon" style="background:var(--accent-bg);">🔒</div>
+        <div class="protection-info">
+          <h4>Smart Permissions</h4>
+          <p>App access controls configured</p>
+        </div>
+        <div class="status-badge status-active">Active</div>
+      </div>
+
+      <div style="margin-top:24px;">
+        <div class="section-title">Need Something?</div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-card-icon">🆕</div>
+        <h3>New Device?</h3>
+        <p>Did you replace your computer or other device and forget to tell us?<br>Click below to notify us so we can transfer your protection to your new device.</p>
+        <button class="btn btn-gold" onclick="showNewDeviceModal()">Notify Us About a New Device</button>
+      </div>
+
+      <div class="action-card">
+        <div class="action-card-icon">🔍</div>
+        <h3>Tech Review</h3>
+        <p>Technology reviews help us mutually learn about how we can serve you better.<br>Click below to request a technology review.</p>
+        <button class="btn btn-outline" onclick="showScheduleModal('Technology Review', '45 min')">Request a Tech Review</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SCHEDULE PAGE -->
+  <!-- ============================================ -->
+  <div class="page" id="page-schedule">
+    <div class="section-title">Your Scheduled Services</div>
+    <div class="section-subtitle">Upcoming appointments and service visits.</div>
+
+    <div id="schedule-list">
+      <div class="schedule-slot">
+        <div class="slot-date">
+          <div class="day">5</div>
+          <div class="month">Mar</div>
+        </div>
+        <div class="slot-info">
+          <h4>Inbox Cleanup</h4>
+          <p>Remote session with your advisor</p>
+        </div>
+        <div class="slot-time">10:00 AM</div>
+      </div>
+
+      <div class="schedule-slot">
+        <div class="slot-date">
+          <div class="day">12</div>
+          <div class="month">Mar</div>
+        </div>
+        <div class="slot-info">
+          <h4>Computer Performance Cleanup</h4>
+          <p>Remote session with your advisor</p>
+        </div>
+        <div class="slot-time">2:00 PM</div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <div class="section-title">Book a New Service</div>
+      <button class="btn btn-gold" onclick="navigateTo('services', 0)">Browse Available Services</button>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- MORE PAGE -->
+  <!-- ============================================ -->
+  <div class="page" id="page-more">
+    <div class="section-title">More Options</div>
+
+    <!-- Theme Picker -->
+    <div class="theme-section">
+      <div class="theme-section-title">Theme</div>
+      <div class="theme-swatches">
+        <div class="swatch-wrapper">
+          <div class="theme-swatch active" style="background:#d19d51;" data-theme="gold" onclick="setTheme('gold')"></div>
+          <div class="swatch-label">Gold</div>
+        </div>
+        <div class="swatch-wrapper">
+          <div class="theme-swatch" style="background:#4a9e6e;" data-theme="emerald" onclick="setTheme('emerald')"></div>
+          <div class="swatch-label">Emerald</div>
+        </div>
+        <div class="swatch-wrapper">
+          <div class="theme-swatch" style="background:#5180b5;" data-theme="sapphire" onclick="setTheme('sapphire')"></div>
+          <div class="swatch-label">Sapphire</div>
+        </div>
+        <div class="swatch-wrapper">
+          <div class="theme-swatch" style="background:#c26e7a;" data-theme="rose" onclick="setTheme('rose')"></div>
+          <div class="swatch-label">Rose</div>
+        </div>
+        <div class="swatch-wrapper">
+          <div class="theme-swatch" style="background:#7a8a9e;" data-theme="slate" onclick="setTheme('slate')"></div>
+          <div class="swatch-label">Slate</div>
+        </div>
+      </div>
+      <div class="mode-toggle">
+        <span class="mode-toggle-label">Appearance</span>
+        <div class="mode-icons">
+          <span class="mode-icon active" id="icon-dark">🌙</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="mode-toggle" onchange="toggleMode()">
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="mode-icon" id="icon-light">☀️</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="more-menu-item" onclick="showToast('Opening your profile...')">
+      <div class="more-menu-icon">👤</div>
+      <span>My Profile</span>
+    </div>
+    <div class="more-menu-item" onclick="showToast('Opening membership details...')">
+      <div class="more-menu-icon">⭐</div>
+      <span>Membership Details</span>
+    </div>
+    <div class="more-menu-item" onclick="navigateTo('services', 2)">
+      <div class="more-menu-icon">🛡️</div>
+      <span>Protection Status</span>
+    </div>
+    <div class="more-menu-item" onclick="showToast('Opening notification settings...')">
+      <div class="more-menu-icon">🔔</div>
+      <span>Notification Settings</span>
+    </div>
+    <div class="more-menu-item" onclick="showToast('Opening FAQ...')">
+      <div class="more-menu-icon">❓</div>
+      <span>Frequently Asked Questions</span>
+    </div>
+    <div class="more-menu-item" onclick="showToast('Opening About page...')">
+      <div class="more-menu-icon">ℹ️</div>
+      <span>About Golden Age Technology</span>
+    </div>
+    <div class="more-menu-item" onclick="showToast('Opening privacy policy...')">
+      <div class="more-menu-icon">📄</div>
+      <span>Privacy Policy</span>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- BOTTOM NAVIGATION -->
+  <!-- ============================================ -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="navigateTo('home')" data-page="home">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      Home
+    </button>
+    <button class="nav-item" onclick="navigateTo('help')" data-page="help">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+      Help
+    </button>
+    <button class="nav-item" onclick="navigateTo('services')" data-page="services">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-2 .89-2 2v11c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+      Services
+    </button>
+    <button class="nav-item" onclick="navigateTo('schedule')" data-page="schedule">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm-7-5h5v5h-5z"/></svg>
+      Schedule
+    </button>
+    <button class="nav-item" onclick="navigateTo('more')" data-page="more">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+      More
+    </button>
+  </nav>
+
+  <!-- ============================================ -->
+  <!-- SCHEDULE MODAL -->
+  <!-- ============================================ -->
+  <div class="modal-overlay" id="schedule-modal" onclick="closeModal(event, 'schedule-modal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="section-title" id="modal-service-name">Schedule Service</div>
+      <p class="section-subtitle" id="modal-service-duration" style="margin-bottom:16px;">Duration: 30 min</p>
+
+      <div class="form-group">
+        <label class="form-label">Preferred Date</label>
+        <input type="date" class="form-input" id="schedule-date">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Preferred Time</label>
+        <select class="form-select" id="schedule-time">
+          <option>9:00 AM</option>
+          <option>10:00 AM</option>
+          <option>11:00 AM</option>
+          <option>1:00 PM</option>
+          <option>2:00 PM</option>
+          <option>3:00 PM</option>
+          <option>4:00 PM</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Any notes for us?</label>
+        <textarea class="form-textarea" placeholder="Optional — tell us anything helpful..." style="min-height:80px;"></textarea>
+      </div>
+      <button class="btn btn-gold" onclick="confirmSchedule()">Confirm Appointment</button>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- NEW DEVICE MODAL -->
+  <!-- ============================================ -->
+  <div class="modal-overlay" id="device-modal" onclick="closeModal(event, 'device-modal')">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="section-title">New Device Notification</div>
+      <p class="section-subtitle" style="margin-bottom:16px;">Tell us about your new device so we can transfer your protections.</p>
+
+      <div class="form-group">
+        <label class="form-label">What type of device?</label>
+        <select class="form-select">
+          <option value="">Select device type...</option>
+          <option>Desktop Computer</option>
+          <option>Laptop</option>
+          <option>Tablet</option>
+          <option>Smartphone</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Brand and Model (if known)</label>
+        <input type="text" class="form-input" placeholder="e.g., Dell Inspiron, MacBook Air...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Additional details</label>
+        <textarea class="form-textarea" placeholder="Anything else we should know..." style="min-height:80px;"></textarea>
+      </div>
+      <button class="btn btn-gold" onclick="submitNewDevice()">Submit Notification</button>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- JAVASCRIPT -->
+  <!-- ============================================ -->
+  <script>
+    // ===== THEMES =====
+    const themes = {
+      gold: {
+        dark: {
+          '--gold': '#d19d51', '--gold-light': '#e8c48a', '--gold-dark': '#b07d35', '--accent-rgb': '209,157,81',
+          '--bg-dark': '#1a1a2e', '--bg-card': '#222240', '--bg-surface': '#2a2a4a',
+          '--text-primary': '#ffffff', '--text-secondary': '#c0c0d0', '--text-muted': '#8888a0',
+          '--welcome-text': '#1a1a2e'
+        },
+        light: {
+          '--gold': '#b8862e', '--gold-light': '#d4a84e', '--gold-dark': '#96700f', '--accent-rgb': '184,134,46',
+          '--bg-dark': '#faf6f0', '--bg-card': '#ffffff', '--bg-surface': '#f0ebe3',
+          '--text-primary': '#2c2416', '--text-secondary': '#5c5040', '--text-muted': '#8c8070',
+          '--welcome-text': '#ffffff'
+        }
+      },
+      emerald: {
+        dark: {
+          '--gold': '#4a9e6e', '--gold-light': '#7ac49a', '--gold-dark': '#357a50', '--accent-rgb': '74,158,110',
+          '--bg-dark': '#1a2e22', '--bg-card': '#22402e', '--bg-surface': '#2a4a36',
+          '--text-primary': '#ffffff', '--text-secondary': '#c0d0c8', '--text-muted': '#88a098',
+          '--welcome-text': '#1a2e22'
+        },
+        light: {
+          '--gold': '#3a8858', '--gold-light': '#5aaa78', '--gold-dark': '#2a6840', '--accent-rgb': '58,136,88',
+          '--bg-dark': '#f0faf4', '--bg-card': '#ffffff', '--bg-surface': '#e3f0e8',
+          '--text-primary': '#1a2e22', '--text-secondary': '#3c5a48', '--text-muted': '#6a8a78',
+          '--welcome-text': '#ffffff'
+        }
+      },
+      sapphire: {
+        dark: {
+          '--gold': '#5180b5', '--gold-light': '#82a8d4', '--gold-dark': '#3a6090', '--accent-rgb': '81,128,181',
+          '--bg-dark': '#1a2236', '--bg-card': '#223050', '--bg-surface': '#2a3a5a',
+          '--text-primary': '#ffffff', '--text-secondary': '#c0cee0', '--text-muted': '#8898b0',
+          '--welcome-text': '#1a2236'
+        },
+        light: {
+          '--gold': '#3a6a9e', '--gold-light': '#5a8abe', '--gold-dark': '#2a5080', '--accent-rgb': '58,106,158',
+          '--bg-dark': '#f0f5fa', '--bg-card': '#ffffff', '--bg-surface': '#e3ecf4',
+          '--text-primary': '#1a2236', '--text-secondary': '#3c5070', '--text-muted': '#6a80a0',
+          '--welcome-text': '#ffffff'
+        }
+      },
+      rose: {
+        dark: {
+          '--gold': '#c26e7a', '--gold-light': '#d89aa4', '--gold-dark': '#a05060', '--accent-rgb': '194,110,122',
+          '--bg-dark': '#2e1a22', '--bg-card': '#402230', '--bg-surface': '#4a2a3a',
+          '--text-primary': '#ffffff', '--text-secondary': '#d0c0c4', '--text-muted': '#a08890',
+          '--welcome-text': '#2e1a22'
+        },
+        light: {
+          '--gold': '#a85868', '--gold-light': '#c87888', '--gold-dark': '#884050', '--accent-rgb': '168,88,104',
+          '--bg-dark': '#faf0f2', '--bg-card': '#ffffff', '--bg-surface': '#f0e3e6',
+          '--text-primary': '#2e1a22', '--text-secondary': '#5c3c44', '--text-muted': '#8a6a72',
+          '--welcome-text': '#ffffff'
+        }
+      },
+      slate: {
+        dark: {
+          '--gold': '#7a8a9e', '--gold-light': '#a0b0c0', '--gold-dark': '#5a6a7e', '--accent-rgb': '122,138,158',
+          '--bg-dark': '#1e2228', '--bg-card': '#282e36', '--bg-surface': '#323a44',
+          '--text-primary': '#ffffff', '--text-secondary': '#c0c8d0', '--text-muted': '#8090a0',
+          '--welcome-text': '#1e2228'
+        },
+        light: {
+          '--gold': '#5a6a7e', '--gold-light': '#7a8a9e', '--gold-dark': '#4a5a6e', '--accent-rgb': '90,106,126',
+          '--bg-dark': '#f4f5f7', '--bg-card': '#ffffff', '--bg-surface': '#e8eaee',
+          '--text-primary': '#1e2228', '--text-secondary': '#4a5260', '--text-muted': '#707880',
+          '--welcome-text': '#ffffff'
+        }
+      }
+    };
+
+    let currentTheme = localStorage.getItem('gat-theme') || 'gold';
+    let currentMode = localStorage.getItem('gat-mode') || 'light';
+
+    function applyTheme(themeName, mode) {
+      const vars = themes[themeName][mode];
+      const root = document.documentElement;
+      for (const [prop, val] of Object.entries(vars)) {
+        root.style.setProperty(prop, val);
+      }
+      // Update derived variables
+      const rgb = vars['--accent-rgb'];
+      root.style.setProperty('--border-subtle', `rgba(${rgb},0.08)`);
+      root.style.setProperty('--border-light', `rgba(${rgb},0.1)`);
+      root.style.setProperty('--border-medium', `rgba(${rgb},0.15)`);
+      root.style.setProperty('--border-hover', `rgba(${rgb},0.3)`);
+      root.style.setProperty('--accent-bg', `rgba(${rgb},0.15)`);
+      root.style.setProperty('--accent-bg-light', `rgba(${rgb},0.12)`);
+      root.style.setProperty('--accent-glow', `rgba(${rgb},0.1)`);
+
+      // Update swatch active states
+      document.querySelectorAll('.theme-swatch').forEach(s => {
+        s.classList.toggle('active', s.dataset.theme === themeName);
+      });
+      // Update toggle state
+      const toggle = document.getElementById('mode-toggle');
+      if (toggle) toggle.checked = mode === 'light';
+      // Update mode icons
+      const darkIcon = document.getElementById('icon-dark');
+      const lightIcon = document.getElementById('icon-light');
+      if (darkIcon) darkIcon.classList.toggle('active', mode === 'dark');
+      if (lightIcon) lightIcon.classList.toggle('active', mode === 'light');
+    }
+
+    function setTheme(name) {
+      currentTheme = name;
+      localStorage.setItem('gat-theme', name);
+      applyTheme(name, currentMode);
+    }
+
+    function toggleMode() {
+      currentMode = currentMode === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('gat-mode', currentMode);
+      applyTheme(currentTheme, currentMode);
+    }
+
+    // Apply saved theme on load
+    applyTheme(currentTheme, currentMode);
+
+    // ===== NAVIGATION =====
+    function navigateTo(page, serviceTab) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const navBtn = document.querySelector('.nav-item[data-page="' + page + '"]');
+      if (navBtn) navBtn.classList.add('active');
+
+      if (page === 'services' && serviceTab !== undefined) {
+        switchServiceTab(serviceTab);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===== SERVICE TABS =====
+    function switchServiceTab(index) {
+      document.querySelectorAll('#services-tabs .tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+      document.querySelectorAll('#page-services > .tab-content').forEach((tc, i) => {
+        tc.classList.toggle('active', i === index);
+      });
+    }
+
+    // ===== IT SUPPORT SUB-TABS =====
+    function switchTab(tabId) {
+      const isAdvisor = tabId === 'tab-advisor';
+      document.getElementById('tab-advisor').classList.toggle('active', isAdvisor);
+      document.getElementById('tab-ticket').classList.toggle('active', !isAdvisor);
+      document.getElementById('tab-advisor-btn').classList.toggle('active', isAdvisor);
+      document.getElementById('tab-ticket-btn').classList.toggle('active', !isAdvisor);
+    }
+
+    // ===== TICKET FORM =====
+    function submitTicket(e) {
+      e.preventDefault();
+      showToast('Ticket submitted successfully! We\'ll be in touch soon.');
+      e.target.reset();
+    }
+
+    // ===== SCHEDULE MODAL =====
+    let currentServiceName = '';
+    function showScheduleModal(name, duration) {
+      currentServiceName = name;
+      document.getElementById('modal-service-name').textContent = 'Schedule: ' + name;
+      document.getElementById('modal-service-duration').textContent = 'Estimated duration: ' + duration;
+      // Default date to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('schedule-date').value = tomorrow.toISOString().split('T')[0];
+      document.getElementById('schedule-modal').classList.add('show');
+    }
+
+    function confirmSchedule() {
+      const date = document.getElementById('schedule-date').value;
+      const time = document.getElementById('schedule-time').value;
+      if (!date) {
+        showToast('Please select a date');
+        return;
+      }
+      document.getElementById('schedule-modal').classList.remove('show');
+
+      // Add to schedule
+      const d = new Date(date + 'T00:00:00');
+      const day = d.getDate();
+      const month = d.toLocaleString('en', { month: 'short' });
+      const newSlot = document.createElement('div');
+      newSlot.className = 'schedule-slot';
+      newSlot.innerHTML = `
+        <div class="slot-date">
+          <div class="day">${day}</div>
+          <div class="month">${month}</div>
+        </div>
+        <div class="slot-info">
+          <h4>${currentServiceName}</h4>
+          <p>Remote session with your advisor</p>
+        </div>
+        <div class="slot-time">${time}</div>
+      `;
+      document.getElementById('schedule-list').appendChild(newSlot);
+      showToast('Appointment scheduled for ' + month + ' ' + day + ' at ' + time);
+    }
+
+    // ===== NEW DEVICE MODAL =====
+    function showNewDeviceModal() {
+      document.getElementById('device-modal').classList.add('show');
+    }
+
+    function submitNewDevice() {
+      document.getElementById('device-modal').classList.remove('show');
+      showToast('We\'ve received your new device notification. We\'ll reach out soon!');
+    }
+
+    // ===== CLOSE MODAL =====
+    function closeModal(e, id) {
+      if (e.target === e.currentTarget) {
+        document.getElementById(id).classList.remove('show');
+      }
+    }
+
+    // ===== TOAST =====
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // ===== COURSE DETAIL =====
+    const courseData = {
+      mfa: {
+        title: 'Multi-Factor Authentication (MFA)',
+        icon: '🔐',
+        desc: 'Multi-Factor Authentication adds an extra step when you log in — so even if someone gets your password, they still can\'t access your account.',
+        lessons: [
+          { title: 'What Is MFA and Why Does It Matter?', duration: '5 min' },
+          { title: 'Setting Up MFA on Your Email', duration: '8 min' },
+          { title: 'Using Authenticator Apps', duration: '7 min' },
+          { title: 'MFA for Banking and Shopping Sites', duration: '6 min' }
+        ]
+      },
+      passwords: {
+        title: 'Password Managers',
+        icon: '🔑',
+        desc: 'A password manager remembers all your passwords for you — safely and securely. No more sticky notes!',
+        lessons: [
+          { title: 'Why You Need a Password Manager', duration: '5 min' },
+          { title: 'Choosing the Right Password Manager', duration: '6 min' },
+          { title: 'Setting Up Your First Vault', duration: '8 min' },
+          { title: 'Saving and Auto-Filling Passwords', duration: '7 min' },
+          { title: 'Sharing Passwords Safely with Family', duration: '5 min' }
+        ]
+      },
+      qr: {
+        title: 'QR Code Safety',
+        icon: '📱',
+        desc: 'QR codes are everywhere — menus, payments, websites. Learn how to scan them safely and spot the dangerous ones.',
+        lessons: [
+          { title: 'What Is a QR Code?', duration: '4 min' },
+          { title: 'How to Scan QR Codes on Your Phone', duration: '5 min' },
+          { title: 'Spotting Fake or Dangerous QR Codes', duration: '6 min' }
+        ]
+      },
+      phishing: {
+        title: 'Spotting Phishing Scams',
+        icon: '🎣',
+        desc: 'Phishing is when scammers pretend to be someone you trust — like your bank or a friend — to trick you into sharing information.',
+        lessons: [
+          { title: 'What Is Phishing?', duration: '5 min' },
+          { title: 'Red Flags in Emails', duration: '6 min' },
+          { title: 'Phishing via Text Messages (Smishing)', duration: '5 min' },
+          { title: 'Phone Call Scams (Vishing)', duration: '6 min' },
+          { title: 'What to Do If You Clicked a Bad Link', duration: '5 min' }
+        ]
+      },
+      wifi: {
+        title: 'Safe WiFi Practices',
+        icon: '📶',
+        desc: 'Your WiFi network is the gateway to all your devices. Learn how to keep it secure at home and when you\'re out.',
+        lessons: [
+          { title: 'Securing Your Home WiFi', duration: '6 min' },
+          { title: 'Dangers of Public WiFi', duration: '5 min' },
+          { title: 'Using a VPN for Extra Safety', duration: '7 min' },
+          { title: 'Guest Networks: When and Why', duration: '4 min' }
+        ]
+      },
+      updates: {
+        title: 'Software Updates & Why They Matter',
+        icon: '🔄',
+        desc: 'Those update reminders aren\'t just annoying — they protect you from new security threats. Here\'s why they matter.',
+        lessons: [
+          { title: 'Why Updates Are Important', duration: '4 min' },
+          { title: 'How to Update Your Computer', duration: '6 min' },
+          { title: 'Keeping Your Phone and Apps Current', duration: '5 min' }
+        ]
+      },
+      browsing: {
+        title: 'Safe Web Browsing',
+        icon: '🌐',
+        desc: 'The internet is wonderful — but some websites are set up to trick you. Learn how to browse safely.',
+        lessons: [
+          { title: 'Recognizing Secure Websites (HTTPS)', duration: '5 min' },
+          { title: 'Avoiding Pop-ups and Fake Warnings', duration: '6 min' },
+          { title: 'Safe Downloading Practices', duration: '5 min' },
+          { title: 'Browser Privacy Settings Made Simple', duration: '7 min' }
+        ]
+      },
+      social: {
+        title: 'Social Media Privacy',
+        icon: '👥',
+        desc: 'Social media connects us to friends and family, but it also shares more than you might realize. Take control of your privacy.',
+        lessons: [
+          { title: 'Understanding Privacy Settings', duration: '6 min' },
+          { title: 'What Not to Share Online', duration: '5 min' },
+          { title: 'Recognizing Fake Accounts', duration: '5 min' },
+          { title: 'Protecting Your Photos and Posts', duration: '6 min' },
+          { title: 'Social Media Scams to Watch For', duration: '5 min' }
+        ]
+      },
+      backups: {
+        title: 'Understanding Backups',
+        icon: '💾',
+        desc: 'Backups are copies of your important files — photos, documents, and more. If something goes wrong, backups save the day.',
+        lessons: [
+          { title: 'What Are Backups and Why Do They Matter?', duration: '5 min' },
+          { title: 'How Your GAT Backup Works', duration: '6 min' },
+          { title: 'Restoring Files from a Backup', duration: '7 min' }
+        ]
+      },
+      identity: {
+        title: 'Protecting Your Identity Online',
+        icon: '🪪',
+        desc: 'Identity theft is when someone uses your personal information — like your name or Social Security number — without your permission.',
+        lessons: [
+          { title: 'What Is Identity Theft?', duration: '5 min' },
+          { title: 'Protecting Your Personal Information', duration: '7 min' },
+          { title: 'Monitoring for Suspicious Activity', duration: '6 min' },
+          { title: 'What to Do If Your Identity Is Stolen', duration: '8 min' }
+        ]
+      }
+    };
+
+    function showCourseDetail(courseId) {
+      const course = courseData[courseId];
+      if (!course) return;
+
+      document.getElementById('course-list').style.display = 'none';
+      const detail = document.getElementById('course-detail');
+      detail.classList.add('active');
+
+      let lessonsHtml = '';
+      course.lessons.forEach((lesson, i) => {
+        lessonsHtml += `
+          <div class="lesson-item">
+            <div class="lesson-num">${i + 1}</div>
+            <div class="lesson-title">${lesson.title}</div>
+            <div class="lesson-duration">${lesson.duration}</div>
+          </div>
+        `;
+      });
+
+      document.getElementById('course-detail-content').innerHTML = `
+        <div style="text-align:center;margin-bottom:20px;">
+          <div style="font-size:3rem;margin-bottom:8px;">${course.icon}</div>
+          <h2 style="font-size:1.15rem;margin-bottom:8px;">${course.title}</h2>
+          <p style="font-size:0.8rem;color:var(--text-secondary);line-height:1.5;">${course.desc}</p>
+        </div>
+        <div class="section-title" style="font-size:1rem;">Lessons (${course.lessons.length})</div>
+        ${lessonsHtml}
+        <div style="margin-top:20px;">
+          <button class="btn btn-gold" onclick="showToast('Starting: ${course.lessons[0].title}')">Start Course</button>
+        </div>
+      `;
+    }
+
+    function hideCourseDetail() {
+      document.getElementById('course-list').style.display = 'block';
+      document.getElementById('course-detail').classList.remove('active');
+    }
+  </script>
+</body>
+</html>
